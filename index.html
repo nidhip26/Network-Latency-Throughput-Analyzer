@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC 445 HW 1</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+</head>
+<body>
+
+<canvas id="myChart1" style="width:100%;max-width:600px"></canvas>
+
+<script>
+    const xValues1 = [8, 64, 256, 512];
+    const yValues1a = [8.794144, 9.453928, 9.960778, 7.776494];
+
+    const yValues1b = [0.756777, 0.791503, 0.817849, 1.031438];
+
+    const yValues1c = [9.336689, 7.838972, 8.528254, 9.669803];
+
+    const dataPoints1a = xValues1.map((x, index) => ({ x: x, y: yValues1a[index] }));
+    const dataPoints1b = xValues1.map((x, index) => ({ x: x, y: yValues1b[index] }));
+    const dataPoints1c = xValues1.map((x, index) => ({ x: x, y: yValues1c[index] }));
+
+    new Chart("myChart1", {
+        type: "line",
+        data: {
+            datasets: [
+                {
+                    label: "Laptop to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgba(0,0,255,1.0)",
+                    borderColor: "rgba(0,0,255,1.0)",
+                    data: dataPoints1a,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgba(0,0,255,1.0)"
+                },
+                {
+                    label: "Pi to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(143,3,3)",
+                    borderColor: "rgb(143,3,3)",
+                    data: dataPoints1b,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgb(143,3,3)"
+                },
+                {
+                    label: "Laptop to CS Computer",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(6,155,8)",
+                    borderColor: "rgb(6,155,8)",
+                    data: dataPoints1c,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgb(6,155,8)"
+                }
+            ]
+        },
+        options: {
+            title: {
+                display: true,
+                text: 'TCP RTT vs Message Size for Different Devices',
+                fontSize: 18,
+                fontColor: 'black',
+                fontStyle: 'bold',
+                padding: 20
+            },
+            legend: { display: true },
+            scales: {
+                xAxes: [{
+                    type: "linear",
+                    position: "bottom",
+                    ticks: {
+                        min: 0,
+                        max: 520,
+                        stepSize: 40
+                    },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Message Size (Bytes)'
+                    }
+                }],
+                yAxes: [{
+                    ticks: {
+                        min: 0
+                    },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Round-Trip Latency (ms)'
+                    }
+                }]
+            }
+        }
+    });
+</script>
+
+<canvas id="myChart2" style="width:100%;max-width:600px; margin-top: 50px;"></canvas>
+
+<script>
+    const xValues2a = [1024, 2048, 4096];
+    // const yValues2a = [0.61, 0.32, 0.1];
+    // const yValues2b = [6.64, 4.00, 2.06];
+    // const yValues2c = [0.64, 0.34, 0.17];
+
+    const yValues2a = [610794.04, 322011.31, 158603.59];
+    const yValues2b = [6644460.80, 3995714.76, 2061492.14];
+    const yValues2c = [641262.81, 335215.50, 170006.58];
+
+    const dataPoints2a = xValues2a.map((x, index) => ({ x: x, y: yValues2a[index] }));
+    const dataPoints2b = xValues2a.map((x, index) => ({ x: x, y: yValues2b[index] }));
+    const dataPoints2c = xValues2a.map((x, index) => ({ x: x, y: yValues2c[index] }));
+
+    new Chart("myChart2", {
+        type: "line",
+        data: {
+            datasets: [
+                {
+                    label: "Laptop to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgba(0,0,255,1.0)",
+                    borderColor: "rgba(0,0,255,1.0)",
+                    data: dataPoints2a,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgba(0,0,255,1.0)",
+                    borderDash: [5, 5]
+                },
+                {
+                    label: "Pi to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(143,3,3)",
+                    borderColor: "rgb(143,3,3)",
+                    data: dataPoints2b,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgb(143,3,3)"
+                },
+                {
+                    label: "Laptop to CS Computer",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(6,155,8)",
+                    borderColor: "rgb(6,155,8)",
+                    data: dataPoints2c,
+                    pointRadius: 10,
+                    pointBackgroundColor: "rgb(6,155,8)"
+                }
+            ]
+        },
+        options: {
+            title: {
+                display: true,
+                text: 'TCP Throughput vs Message Quantity for Different Devices',
+                fontSize: 18,
+                fontColor: 'black',
+                fontStyle: 'bold',
+                padding: 20
+            },
+            legend: { display: true },
+            scales: {
+                xAxes: [{
+                    type: "linear",
+                    position: "bottom",
+                    ticks: {
+                        min: 0,
+                        max: 5000,
+                        stepSize: 1000
+                    },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Message Quantity'
+                    }
+                }],
+                // yAxes: [{
+                //     ticks: {
+                //         min: 0,
+                //         max: 7,
+                //         stepSize: 1
+                //     },
+                yAxes: [{
+                    ticks: {
+                        min: 0,
+                        max: 8000000,
+                        stepSize: 1000000
+                    },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Throughput (bits per second)'
+                    }
+                }]
+            }
+        }
+    });
+
+</script>
+
+
+<canvas id="myChart3" style="width:100%;max-width:600px; margin-top: 50px;"></canvas>
+
+<script>
+    const xValues3 = [8, 64, 256, 512];
+    const yValues3a = [10.428745, 10.710108, 3.44736, 3.391829];
+
+    const yValues3b = [1.44228, 0.903737, 1.167666, 1.10934];
+
+    const yValues3c = [12.371852, 4.225761, 4.155719, 4.22599];
+
+    const dataPoints3a = xValues3.map((x, index) => ({ x: x, y: yValues3a[index] }));
+    const dataPoints3b = xValues3.map((x, index) => ({ x: x, y: yValues3b[index] }));
+    const dataPoints3c = xValues3.map((x, index) => ({ x: x, y: yValues3c[index] }));
+
+    new Chart("myChart3", {
+        type: "line",
+        data: {
+            datasets: [
+                {
+                    label: "Laptop to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgba(0,0,255,1.0)",
+                    borderColor: "rgba(0,0,255,1.0)",
+                    data: dataPoints3a,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgba(0,0,255,1.0)"
+                },
+                {
+                    label: "Pi to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(143,3,3)",
+                    borderColor: "rgb(143,3,3)",
+                    data: dataPoints3b,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgb(143,3,3)"
+                },
+                {
+                    label: "Laptop to CS Computer",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(6,155,8)",
+                    borderColor: "rgb(6,155,8)",
+                    data: dataPoints3c,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgb(6,155,8)"
+                }
+            ]
+        },
+        options: {
+            title: {
+                display: true,
+                text: 'UDP RTT vs Message Size for Different Devices',
+                fontSize: 18,
+                fontColor: 'black',
+                fontStyle: 'bold',
+                padding: 20
+            },
+            legend: { display: true },
+            scales: {
+                xAxes: [{
+                    type: "linear",
+                    position: "bottom",
+                    ticks: {
+                        min: 0,
+                        max: 520,
+                        stepSize: 40
+                    },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Message Size (Bytes)'
+                    }
+                }],
+                yAxes: [{
+                    ticks: {
+                        min: 0
+                    },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Round-Trip Latency (ms)'
+                    }
+                }]
+            }
+        }
+    });
+</script>
+
+<canvas id="myChart4" style="width:100%;max-width:600px; margin-top: 50px;"></canvas>
+
+<script>
+    const xValues4a = [1024, 2048, 4096];
+    // const yValues4a = [2.24, 1.19, 0.59];
+    // const yValues4b = [7.66, 4.17, 2.67];
+    // const yValues4c = [2.02, 1.04, 0.54];
+
+    const yValues4a = [2235643.27, 1186219.63, 585481.26];
+    const yValues4b = [7659948.92, 4171287.14, 2669829.88];
+    const yValues4c = [2017183.27, 1040115.38, 540459.07];
+
+    const dataPoints4a = xValues4a.map((x, index) => ({ x: x, y: yValues4a[index] }));
+    const dataPoints4b = xValues4a.map((x, index) => ({ x: x, y: yValues4b[index] }));
+    const dataPoints4c = xValues4a.map((x, index) => ({ x: x, y: yValues4c[index] }));
+
+    new Chart("myChart4", {
+        type: "line",
+        data: {
+            datasets: [
+                {
+                    label: "Laptop to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgba(0,0,255,1.0)",
+                    borderColor: "rgba(0,0,255,1.0)",
+                    data: dataPoints4a,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgba(0,0,255,1.0)",
+                    borderDash: [5, 5]
+                },
+                {
+                    label: "Pi to Moxie",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(143,3,3)",
+                    borderColor: "rgb(143,3,3)",
+                    data: dataPoints4b,
+                    pointRadius: 5,
+                    pointBackgroundColor: "rgb(143,3,3)"
+                },
+                {
+                    label: "Laptop to CS Computer",
+                    fill: false,
+                    lineTension: 0,
+                    backgroundColor: "rgb(6,155,8)",
+                    borderColor: "rgb(6,155,8)",
+                    data: dataPoints4c,  // Third line data
+                    pointRadius: 10,
+                    pointBackgroundColor: "rgb(6,155,8)"
+                }
+            ]
+        },
+        options: {
+            title: {
+                display: true,
+                text: 'UDP Throughput vs Message Quantity for Different Devices',
+                fontSize: 18,
+                fontColor: 'black',
+                fontStyle: 'bold',
+                padding: 20
+            },
+            legend: { display: true },
+            scales: {
+                xAxes: [{
+                    type: "linear",
+                    position: "bottom",
+                    ticks: {
+                        min: 0,
+                        max: 5000,
+                        stepSize: 1000
+                    },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Message Quantity'
+                    }
+                }],
+                yAxes: [{
+                    // ticks: {
+                    //     min: 0,
+                    //     max: 8,
+                    //     stepSize: 1
+                    // },
+                    ticks: {
+                            min: 0,
+                            max: 8000000,
+                            stepSize: 1000000
+                        },
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Throughput (bits per second)'
+                    }
+                }]
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>
+
+
+
